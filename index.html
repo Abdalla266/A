@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرشيدي P2P | شدات ببجي</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      padding: 20px;
+      background: #1e293b;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #38bdf8;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      background: #334155;
+    }
+    .price {
+      font-size: 20px;
+      color: #fbbf24;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #38bdf8;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0ea5e9;
+    }
+    footer {
+      margin-top: 20px;
+      padding: 15px;
+      background: #1e293b;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    /* نافذة منبثقة */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+    }
+    .popup input {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      border-radius: 5px;
+      border: none;
+      text-align: center;
+    }
+    .popup button {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 الرشيدي P2P - شدات ببجي</h1>
+    <p>أفضل الأسعار وأسرع خدمة 🔥</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>325 شدة</h2>
+      <p class="price">20 بنكك</p>
+      <button onclick="openPopup('325 شدة', '20 بنكك')">شراء</button>
+    </div>
+    <div class="card">
+      <h2>660 شدة</h2>
+      <p class="price">40 بنكك</p>
+      <button onclick="openPopup('660 شدة', '40 بنكك')">شراء</button>
+    </div>
+    <div class="card">
+      <h2>1800 شدة</h2>
+      <p class="price">150 بنكك</p>
+      <button onclick="openPopup('1800 شدة', '150 بنكك')">شراء</button>
+    </div>
+    <div class="card">
+      <h2>3850 شدة</h2>
+      <p class="price">300 بنكك</p>
+      <button onclick="openPopup('3850 شدة', '300 بنكك')">شراء</button>
+    </div>
+    <div class="card">
+      <h2>8100 شدة</h2>
+      <p class="price">400 بنكك</p>
+      <button onclick="openPopup('8100 شدة', '400 بنكك')">شراء</button>
+    </div>
+  </div>
+
+  <!-- نافذة منبثقة -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>ادخل ID حسابك</h3>
+      <input type="text" id="userId" placeholder="مثال: 123456789">
+      <button onclick="sendOrder()">تأكيد الطلب</button>
+      <button style="background:#ef4444;margin-top:5px" onclick="closePopup()">إلغاء</button>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة © 2025 | الرشيدي P2P
+  </footer>
+
+  <script>
+    let selectedPack = '';
+    let selectedPrice = '';
+
+    function openPopup(pack, price) {
+      selectedPack = pack;
+      selectedPrice = price;
+      document.getElementById('popup').style.display = 'flex';
+    }
+
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none';
+    }
+
+    function sendOrder() {
+      let userId = document.getElementById('userId').value;
+      if(userId.trim() === '') {
+        alert('الرجاء إدخال ID الحساب');
+        return;
+      }
+      let message = `السلام عليكم ✨\nأرغب بشراء ${selectedPack} (${selectedPrice})\n📌 ID حسابي: ${userId}`;
+      let phone = "249114842129"; // رقمك
+      let url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+      closePopup();
+    }
+  </script>
+</body>
+</html>
